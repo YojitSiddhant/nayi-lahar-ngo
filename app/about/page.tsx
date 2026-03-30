@@ -123,19 +123,11 @@ export default function AboutPage() {
         <section className="section-block premium-section-block about-story-section">
           <div className="about-story-heading">
             <p className="eyebrow">Our Approach</p>
-            <h2 className="about-story-title">
-              One mission, shaped
-              <br />
-              through education,
-              <br />
-              guidance, and
-              <br />
-              community care.
-            </h2>
+            <h2 className="about-story-title">One mission, shaped through education, guidance, and community care.</h2>
             <p className="page-copy about-story-copy">
-              Nayi Lahar combines structured learning, practical exposure, holistic development, career awareness, and environmental responsibility
-              <br />
-              so students can build both knowledge and confidence.
+              Nayi Lahar combines structured learning, practical exposure, holistic development,
+              career awareness, and environmental responsibility so students can build both
+              knowledge and confidence.
             </p>
           </div>
 

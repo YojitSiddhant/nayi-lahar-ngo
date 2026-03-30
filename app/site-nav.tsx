@@ -49,7 +49,7 @@ export default function SiteNav() {
   }, [currentPath]);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 820px)");
+    const mediaQuery = window.matchMedia("(max-width: 900px)");
     const updateMobileState = () => {
       const mobile = mediaQuery.matches;
       setIsMobileNav(mobile);
