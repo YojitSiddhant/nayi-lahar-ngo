@@ -12,30 +12,15 @@ import {
   FiInfo,
   FiMail,
   FiMenu,
-  FiMoon,
-  FiSun,
   FiX,
   FiUsers,
 } from "react-icons/fi";
 import { navItems } from "./site-data";
 
 export default function SiteNav() {
-  const THEME_KEY = "nayi-lahar-theme";
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isMobileNav, setIsMobileNav] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">(() => {
-    if (typeof window === "undefined") {
-      return "light";
-    }
-
-    const savedTheme = window.localStorage.getItem(THEME_KEY);
-    if (savedTheme === "dark" || savedTheme === "light") {
-      return savedTheme;
-    }
-
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  });
   const iconMap = {
     Home: FiHome,
     About: FiInfo,
@@ -81,11 +66,6 @@ export default function SiteNav() {
       mediaQuery.removeEventListener("change", updateMobileState);
     };
   }, []);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem(THEME_KEY, theme);
-  }, [theme]);
 
   return (
     <nav className="site-nav-shell" aria-label="Primary navigation">
@@ -137,18 +117,6 @@ export default function SiteNav() {
             </Link>
           );
         })}
-        <button
-          type="button"
-          className="theme-toggle"
-          onClick={() => setTheme((value) => (value === "light" ? "dark" : "light"))}
-          aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-          title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-        >
-          <span className="theme-toggle-icon" aria-hidden="true">
-            {theme === "light" ? <FiMoon /> : <FiSun />}
-          </span>
-          <span className="theme-toggle-label">{theme === "light" ? "Dark" : "Light"}</span>
-        </button>
       </div>
     </nav>
   );
